@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Quetta Dry Fruit
+        {% endblock %}
+    </title>
+
+    <meta name="description" content="Premium dry fruits from Quetta, Pakistan.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         ANNOUNCEMENT BAR
+         ========================================= -->
+
+    <div class="announcement-bar">
+
+        <div class="announcement-content">
+
+            <span>🌰</span>
+
+            <span>
+                Winter Special — Get 10% OFF on Chilgoza orders over 2kg
+            </span>
+
+            <span>🌰</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         NAVIGATION
+         ========================================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <!-- Brand -->
+
+            <a href="/" class="brand">
+
+                <div class="brand-icon">
+                    Q
+                </div>
+
+                <div class="brand-text">
+
+                    <span class="brand-name">
+                        Quetta Dry Fruit
+                    </span>
+
+                    <span class="brand-tagline">
+                        Premium • Natural • Authentic
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation Links -->
+
+            <nav class="nav-links">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/products" class="nav-link">
+                    Shop
+                </a>
+
+                <a href="/contact" class="nav-link">
+                    Contact
+                </a>
+
+                <a href="/cart" class="cart-link">
+
+                    <span class="cart-icon">
+                        🛒
+                    </span>
+
+                    <span>
+                        Cart
+                    </span>
+
+                </a>
+
+
+                {% if session.get("admin_id") %}
+
+                <a href="/admin/dashboard" class="admin-nav-link">
+                    ⚙️ Admin Dashboard
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         FLASH MESSAGES
+         ========================================= -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+    <div class="flash-container">
+
+        {% for category, message in messages %}
+
+        <div class="flash-message {{ category }}">
+
+            {{ message }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+
+            <!-- Brand -->
+
+            <div class="footer-brand">
+
+                <h3>
+                    Quetta Dry Fruit
+                </h3>
+
+                <p>
+                    Bringing the finest dry fruits from the
+                    mountains of Balochistan to your table.
+                </p>
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="/products">
+                    Shop
+                </a>
+
+                <a href="/cart">
+                    Shopping Cart
+                </a>
+
+                <a href="/contact">
+                    Contact
+                </a>
+
+            </div>
+
+
+
+            <!-- Categories -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Categories
+                </h4>
+
+                <a href="/products?category=Nuts">
+                    Nuts
+                </a>
+
+                <a href="/products?category=Dried Fruits">
+                    Dried Fruits
+                </a>
+
+                <a href="/products?category=Dates">
+                    Dates
+                </a>
+
+            </div>
+
+
+
+            <!-- Location -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Visit Us
+                </h4>
+
+                <p>
+                    Kandahari Bazaar
+                </p>
+
+                <p>
+                    Quetta, Balochistan
+                </p>
+
+                <p>
+                    Pakistan
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Footer Bottom -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Quetta Dry Fruit. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+
+</body>
+
+</html>

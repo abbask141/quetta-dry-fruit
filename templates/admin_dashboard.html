@@ -1,0 +1,632 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard | Quetta Dry Fruit
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <!-- =========================================
+     DASHBOARD HEADER
+     ========================================= -->
+
+    <div class="admin-dashboard-header">
+
+        <div>
+
+            <span class="section-label">
+                STORE MANAGEMENT
+            </span>
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Welcome back, {{ session["admin_username"] }}.
+                Here's what's happening with your store.
+            </p>
+
+        </div>
+
+
+        <div class="admin-header-actions">
+
+            <a href="/" class="admin-view-store">
+                View Store →
+            </a>
+
+            <a href="/admin/logout" class="admin-logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+     MAIN STATISTICS
+     ========================================= -->
+
+    <div class="admin-stats-grid">
+
+        <!-- Revenue -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                💰
+            </div>
+
+            <div>
+
+                <span>
+                    Total Revenue
+                </span>
+
+                <strong>
+                    PKR {{ "{:,.0f}".format(total_revenue) }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Orders -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                📦
+            </div>
+
+            <div>
+
+                <span>
+                    Total Orders
+                </span>
+
+                <strong>
+                    {{ total_orders }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Products -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                🌰
+            </div>
+
+            <div>
+
+                <span>
+                    Products
+                </span>
+
+                <strong>
+                    {{ total_products }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Low Stock -->
+
+        <div class="admin-stat-card warning">
+
+            <div class="admin-stat-icon">
+                ⚠️
+            </div>
+
+            <div>
+
+                <span>
+                    Low Stock
+                </span>
+
+                <strong>
+                    {{ low_stock }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+     ORDER STATUS OVERVIEW
+     ========================================= -->
+
+    <div class="admin-section-card">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span class="section-label">
+                    ORDER OVERVIEW
+                </span>
+
+                <h2>
+                    Order Status
+                </h2>
+
+            </div>
+
+            <span class="order-count">
+                {{ total_orders }} Total Orders
+            </span>
+
+        </div>
+
+
+        <div class="order-status-overview">
+
+
+            <!-- Pending Orders -->
+
+            <div class="order-overview-card pending">
+
+                <div class="order-overview-icon">
+                    🕐
+                </div>
+
+                <div>
+
+                    <span>
+                        Pending Orders
+                    </span>
+
+                    <strong>
+                        {{ pending_orders }}
+                    </strong>
+
+                    <small>
+                        Need attention
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Completed Orders -->
+
+            <div class="order-overview-card completed">
+
+                <div class="order-overview-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>
+                        Completed Orders
+                    </span>
+
+                    <strong>
+                        {{ completed_orders }}
+                    </strong>
+
+                    <small>
+                        Successfully completed
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cancelled Orders -->
+
+            <div class="order-overview-card cancelled">
+
+                <div class="order-overview-icon">
+                    ×
+                </div>
+
+                <div>
+
+                    <span>
+                        Cancelled Orders
+                    </span>
+
+                    <strong>
+                        {{ cancelled_orders }}
+                    </strong>
+
+                    <small>
+                        Cancelled orders
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+     PRODUCT MANAGEMENT
+     ========================================= -->
+
+    <div class="admin-section-card">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span class="section-label">
+                    INVENTORY
+                </span>
+
+                <h2>
+                    Product Management
+                </h2>
+
+            </div>
+
+            <a href="/admin/products/add" class="admin-add-btn">
+                + Add Product
+            </a>
+
+        </div>
+
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Price / KG
+                        </th>
+
+                        <th>
+                            Stock
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+
+                        <!-- Product -->
+
+                        <td>
+
+                            <div class="admin-product-cell">
+
+                                <div class="admin-product-image">
+
+                                    {% if product.image_url %}
+
+                                    <img src="{{ url_for(
+                                        'static',
+                                        filename='images/' + product.image_url
+                                    ) }}" alt="{{ product.name }}">
+
+                                    {% else %}
+
+                                    <span>
+                                        🌰
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                                <strong>
+                                    {{ product.name }}
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Category -->
+
+                        <td>
+                            {{ product.category }}
+                        </td>
+
+
+                        <!-- Price -->
+
+                        <td>
+
+                            PKR
+                            {{ "{:,.0f}".format(
+                            product.price_per_kg
+                            ) }}
+
+                        </td>
+
+
+                        <!-- Stock -->
+
+                        <td>
+
+                            {% if product.stock_quantity <= 5 %} <span class="stock-badge low">
+                                {{ product.stock_quantity }} kg
+                                </span>
+
+                                {% else %}
+
+                                <span class="stock-badge">
+                                    {{ product.stock_quantity }} kg
+                                </span>
+
+                                {% endif %}
+
+                        </td>
+
+
+                        <!-- Actions -->
+
+                        <td>
+
+                            <div class="admin-actions">
+
+                                <a href="/admin/products/edit/{{ product.id }}" class="admin-edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="/admin/products/delete/{{ product.id }}" method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete {{ product.name }}?');">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="5" class="empty-table">
+                            No products found.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+     RECENT ORDERS
+     ========================================= -->
+
+    <div class="admin-section-card">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span class="section-label">
+                    SALES
+                </span>
+
+                <h2>
+                    Recent Orders
+                </h2>
+
+            </div>
+
+            <span class="order-count">
+                {{ total_orders }} Total Orders
+            </span>
+
+        </div>
+
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Order
+                        </th>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+
+                        <!-- Order ID -->
+
+                        <td>
+
+                            <strong>
+                                #{{ order.id }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- Customer -->
+
+                        <td>
+
+                            <strong>
+                                {{ order.customer_name }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- Phone -->
+
+                        <td>
+                            {{ order.customer_phone }}
+                        </td>
+
+
+                        <!-- Amount -->
+
+                        <td>
+
+                            <strong>
+                                PKR
+                                {{ "{:,.0f}".format(
+                                order.total_amount
+                                ) }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- Status -->
+
+                        <td>
+
+                            <form action="/admin/orders/{{ order.id }}/status" method="POST" class="order-status-form">
+
+                                <select name="status" class="order-status-select {{ order.status|lower }}">
+
+                                    <option value="Pending" {% if order.status=="Pending" %} selected {% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Completed" {% if order.status=="Completed" %} selected {% endif %}>
+                                        Completed
+                                    </option>
+
+                                    <option value="Cancelled" {% if order.status=="Cancelled" %} selected {% endif %}>
+                                        Cancelled
+                                    </option>
+
+                                </select>
+
+
+                                <button type="submit" class="update-status-btn">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+
+                        <!-- Date -->
+
+                        <td>
+
+                            {{ order.created_at.strftime(
+                            "%d %b %Y"
+                            ) }}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6" class="empty-table">
+                            No orders yet.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    ```
+
+</section>
+
+{% endblock %}

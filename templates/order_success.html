@@ -1,0 +1,188 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}
+Order Confirmed | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="order-success-section">
+
+    <div class="order-success-card">
+
+        <!-- Success Icon -->
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <!-- Heading -->
+
+        <span class="section-label">
+            ORDER CONFIRMED
+        </span>
+
+
+        <h1>
+            Thank You For Your Order!
+        </h1>
+
+
+        <p class="success-message">
+            Your order has been successfully placed.
+            We have received your order and will contact
+            you shortly to confirm your delivery details.
+        </p>
+
+
+        <!-- Order Number -->
+
+        {% if order_id %}
+
+        <div class="order-number">
+
+            <span>
+                Order Number
+            </span>
+
+            <strong>
+                #{{ order_id }}
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Confirmation Details -->
+
+        <div class="success-info">
+
+            <div class="success-info-item">
+
+                <span class="success-info-icon">
+                    📦
+                </span>
+
+                <div>
+
+                    <strong>
+                        Order Received
+                    </strong>
+
+                    <small>
+                        Your order has been added successfully.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="success-info-item">
+
+                <span class="success-info-icon">
+                    📞
+                </span>
+
+                <div>
+
+                    <strong>
+                        We'll Contact You
+                    </strong>
+
+                    <small>
+                        We'll confirm your order and delivery details.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="success-info-item">
+
+                <span class="success-info-icon">
+                    🚚
+                </span>
+
+                <div>
+
+                    <strong>
+                        Delivery
+                    </strong>
+
+                    <small>
+                        Your order will be prepared for delivery.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Actions -->
+
+        {% if order_id %}
+
+        <div class="success-actions">
+
+            <a
+                href="/order/{{ order_id }}"
+                class="hero-primary"
+            >
+                View Order →
+            </a>
+
+
+            <a
+                href="/products"
+                class="hero-secondary"
+            >
+                Continue Shopping
+            </a>
+
+
+            <a
+                href="/"
+                class="success-home-link"
+            >
+                ← Back to Home
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="success-actions">
+
+            <a
+                href="/products"
+                class="hero-primary"
+            >
+                Continue Shopping →
+            </a>
+
+
+            <a
+                href="/"
+                class="success-home-link"
+            >
+                ← Back to Home
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+
+{% block title %}
+Products | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="catalog-hero">
+
+    <div class="catalog-hero-content">
+
+        <span class="section-label">
+            OUR COLLECTION
+        </span>
+
+        <h1>
+            Premium Dry Fruits
+            <span>From Quetta</span>
+        </h1>
+
+        <p>
+            Explore our carefully selected collection of premium
+            dry fruits sourced from Quetta and the finest regions
+            across Pakistan and beyond.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="catalog-section">
+
+    <div class="catalog-toolbar">
+
+        <div class="search-box">
+
+            <span>🔍</span>
+
+            <input type="text" id="productSearch" placeholder="Search dry fruits...">
+
+        </div>
+
+
+        <div class="category-filters">
+
+            <button class="category-btn active" data-category="all">
+                All
+            </button>
+
+            <button class="category-btn" data-category="Nuts">
+                Nuts
+            </button>
+
+            <button class="category-btn" data-category="Dried Fruits">
+                Dried Fruits
+            </button>
+
+            <button class="category-btn" data-category="Dates">
+                Dates
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="product-grid catalog-grid" id="productGrid">
+
+        {% for product in products %}
+
+        <article class="product-card catalog-card" data-name="{{ product.name|lower }}"
+            data-category="{{ product.category }}" data-price="{{ product.price_per_kg }}"
+            data-product-id="{{ product.id }}">
+
+            <div class="product-image">
+
+                <img src="{{ url_for('static', filename='images/' + product.image_url) }}" alt="{{ product.name }}">
+
+                {% if product.stock_quantity > 0 %}
+
+                <span class="product-badge">
+                    Available
+                </span>
+
+                {% else %}
+
+                <span class="product-badge sold-out">
+                    Sold Out
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+
+                <p class="product-origin">
+                    📍 {{ product.origin }}
+                </p>
+
+
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+
+                <!-- Dynamic Price -->
+
+                <div class="catalog-price">
+
+                    <small>
+                        Price
+                    </small>
+
+                    <strong class="product-price">
+                        PKR {{ "{:,.0f}".format(product.price_per_kg) }}
+                    </strong>
+                </div>
+
+
+                <!-- Weight Selection -->
+
+                <div class="weight-options">
+
+                    <span>
+                        Select Weight
+                    </span>
+
+
+                    <div class="weight-buttons">
+
+                        <button type="button" class="weight-btn" data-weight="0.25">
+                            250g
+                        </button>
+
+                        <button type="button" class="weight-btn selected" data-weight="0.5">
+                            500g
+                        </button>
+
+                        <button type="button" class="weight-btn" data-weight="1">
+                            1kg
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Product Actions -->
+
+                <div class="catalog-actions">
+
+                    <a href="/products/{{ product.id }}" class="view-product-btn">
+                        View Details
+                    </a>
+
+
+                    <form action="/add-to-cart" method="POST" class="add-cart-form">
+
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                        <input type="hidden" name="name" value="{{ product.name }}">
+
+                        <input type="hidden" name="price" class="selected-price"
+                           value="{{ product.price_per_kg }}">
+
+                        <input type="hidden" name="weight" class="selected-weight" value="500g">
+
+                        <input type="hidden" name="image" value="{{ product.image_url }}">
+
+
+                        <button type="submit" class="add-cart-btn" {% if product.stock_quantity <=0 %} disabled {% endif
+                            %}>
+                            🛒 Add to Cart
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- No Products Message -->
+
+    <div id="noProducts" class="no-products" style="display: none;">
+
+        <div>
+            🔎
+        </div>
+
+        <h3>
+            No products found
+        </h3>
+
+        <p>
+            Try searching for another dry fruit or category.
+        </p>
+
+    </div>
+
+</section>
+<script>
+
+    /* =========================================
+       PRODUCT SEARCH
+       ========================================= */
+
+    const searchInput =
+        document.getElementById("productSearch");
+
+    const categoryButtons =
+        document.querySelectorAll(".category-btn");
+
+    const productCards =
+        document.querySelectorAll(".catalog-card");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+
+    let selectedCategory = "all";
+
+
+    function filterProducts() {
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+        let visibleProducts = 0;
+
+
+        productCards.forEach(card => {
+
+            const productName =
+                card.dataset.name;
+
+            const productCategory =
+                card.dataset.category;
+
+
+            const matchesSearch =
+                productName.includes(searchText);
+
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                productCategory === selectedCategory;
+
+
+            if (
+                matchesSearch &&
+                matchesCategory
+            ) {
+
+                card.style.display = "";
+
+                visibleProducts++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        if (visibleProducts === 0) {
+
+            noProducts.style.display = "block";
+
+        } else {
+
+            noProducts.style.display = "none";
+
+        }
+
+    }
+
+
+    /* =========================================
+       SEARCH
+       ========================================= */
+
+    searchInput.addEventListener(
+        "input",
+        filterProducts
+    );
+
+
+    /* =========================================
+       CATEGORY FILTERING
+       ========================================= */
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                categoryButtons.forEach(btn => {
+
+                    btn.classList.remove("active");
+
+                });
+
+
+                button.classList.add("active");
+
+
+                selectedCategory =
+                    button.dataset.category;
+
+
+                filterProducts();
+
+            }
+        );
+
+    });
+
+
+
+    /* =========================================
+       WEIGHT + PRICE CALCULATION
+       ========================================= */
+
+   /* =========================================
+   WEIGHT + PRICE + CART DATA
+   ========================================= */
+
+document.querySelectorAll(".catalog-card").forEach(card => {
+
+    /* Product price per kilogram */
+
+    const pricePerKg =
+        parseFloat(card.dataset.price);
+
+
+    /* Price displayed on card */
+
+    const priceElement =
+        card.querySelector(".product-price");
+
+
+    /* Weight buttons */
+
+    const weightButtons =
+        card.querySelectorAll(".weight-btn");
+
+
+    /* Hidden form values */
+
+    const selectedPrice =
+        card.querySelector(".selected-price");
+
+    const selectedWeight =
+        card.querySelector(".selected-weight");
+
+
+    weightButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                /* Remove selected state */
+
+                weightButtons.forEach(btn => {
+
+                    btn.classList.remove(
+                        "selected"
+                    );
+
+                });
+
+
+                /* Select clicked button */
+
+                this.classList.add(
+                    "selected"
+                );
+
+
+                /* Get selected weight */
+
+                const weight =
+                    parseFloat(
+                        this.dataset.weight
+                    );
+
+
+                /* Calculate price */
+
+                const finalPrice =
+                    pricePerKg * weight;
+
+
+                /* Get readable weight */
+
+                const weightText =
+                    this.textContent.trim();
+
+
+                /* Update displayed price */
+
+                priceElement.textContent =
+                    "PKR " +
+                    Math.round(finalPrice)
+                        .toLocaleString();
+
+
+                /* Update hidden form values */
+
+                selectedPrice.value =
+                    finalPrice;
+
+
+                selectedWeight.value =
+                    weightText;
+
+            }
+        );
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

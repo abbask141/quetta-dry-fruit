@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Login | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-login-section">
+
+    <div class="admin-login-card">
+
+        <div class="admin-login-logo">
+            Q
+        </div>
+
+        <span class="section-label">
+            QUETTA DRY FRUIT
+        </span>
+
+        <h1>
+            Admin Login
+        </h1>
+
+        <p>
+            Sign in to manage your store.
+        </p>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <form method="POST">
+
+            <div class="admin-form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="admin-form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="admin-login-btn"
+            >
+                Sign In →
+            </button>
+
+        </form>
+
+
+        <a href="/" class="back-home">
+            ← Back to Store
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

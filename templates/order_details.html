@@ -1,0 +1,350 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}
+Order #{{ order.id }} | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="order-details-section">
+
+    <!-- Page Header -->
+
+    <div class="order-details-header">
+
+        <span class="section-label">
+            ORDER DETAILS
+        </span>
+
+        <h1>
+            Order #{{ order.id }}
+        </h1>
+
+        <p>
+            Thank you for shopping with Quetta Dry Fruit.
+        </p>
+
+    </div>
+
+
+    <!-- Order Status -->
+
+    <div class="order-status-card">
+
+        <div>
+
+            <span class="order-status-label">
+                ORDER STATUS
+            </span>
+
+            {% if order.status == "Completed" %}
+
+            <strong class="order-detail-status completed">
+                ✓ Completed
+            </strong>
+
+            {% elif order.status == "Cancelled" %}
+
+            <strong class="order-detail-status cancelled">
+                ✕ Cancelled
+            </strong>
+
+            {% else %}
+
+            <strong class="order-detail-status pending">
+                ⏳ Pending
+            </strong>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="order-date">
+
+            <span>
+                Order Date
+            </span>
+
+            <strong>
+                {{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="order-details-layout">
+
+        <!-- LEFT SIDE -->
+
+        <div class="order-details-main">
+
+
+            <!-- Customer Information -->
+
+            <div class="order-detail-card">
+
+                <div class="order-card-heading">
+
+                    <span class="section-label">
+                        DELIVERY INFORMATION
+                    </span>
+
+                    <h2>
+                        Customer Details
+                    </h2>
+
+                </div>
+
+
+                <div class="customer-details-grid">
+
+                    <div>
+
+                        <span>
+                            Name
+                        </span>
+
+                        <strong>
+                            {{ order.customer_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            {{ order.customer_email }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong>
+                            {{ order.customer_phone }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="address-field">
+
+                        <span>
+                            Delivery Address
+                        </span>
+
+                        <strong>
+                            {{ order.customer_address }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ordered Products -->
+
+            <div class="order-detail-card">
+
+                <div class="order-card-heading">
+
+                    <span class="section-label">
+                        YOUR ITEMS
+                    </span>
+
+                    <h2>
+                        Ordered Products
+                    </h2>
+
+                </div>
+
+
+                <div class="ordered-items">
+
+                    {% for item in items %}
+
+                    <div class="ordered-item">
+
+                        <div class="ordered-item-image">
+
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='images/' + item.image_url
+                                ) }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        </div>
+
+
+                        <div class="ordered-item-info">
+
+                            <h3>
+                                {{ item.name }}
+                            </h3>
+
+                            <span>
+                                {{ item.weight_grams }}g
+                            </span>
+
+                            <small>
+                                Quantity: {{ item.quantity }}
+                            </small>
+
+                        </div>
+
+
+                        <div class="ordered-item-price">
+
+                            <span>
+                                PKR
+                                {{ "{:,.0f}".format(item.price) }}
+                            </span>
+
+                            <strong>
+                                PKR
+                                {{ "{:,.0f}".format(
+                                    item.price * item.quantity
+                                ) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="empty-order-items">
+
+                        <p>
+                            No items found for this order.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <aside class="order-summary-card">
+
+            <div class="order-card-heading">
+
+                <span class="section-label">
+                    PAYMENT SUMMARY
+                </span>
+
+                <h2>
+                    Order Summary
+                </h2>
+
+            </div>
+
+
+            <div class="order-summary-row">
+
+                <span>
+                    Items
+                </span>
+
+                <strong>
+                    {{ items|length }}
+                </strong>
+
+            </div>
+
+
+            <div class="order-summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <strong>
+                    Free
+                </strong>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="order-summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong>
+                    PKR {{ "{:,.0f}".format(order.total_amount) }}
+                </strong>
+
+            </div>
+
+
+            <div class="order-summary-note">
+
+                <span>
+                    🚚
+                </span>
+
+                <p>
+                    We will contact you to confirm
+                    your order and delivery details.
+                </p>
+
+            </div>
+
+
+            <div class="order-page-actions">
+
+                <a
+                    href="/products"
+                    class="hero-primary"
+                >
+                    Continue Shopping →
+                </a>
+
+                <a
+                    href="/"
+                    class="continue-order-link"
+                >
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

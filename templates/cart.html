@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}
+Shopping Cart | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="cart-section">
+
+    <!-- Cart Heading -->
+
+    <div class="cart-heading">
+
+        <span class="section-label">
+            YOUR SELECTION
+        </span>
+
+        <h1>
+            Shopping Cart
+        </h1>
+
+        <p>
+            Review your selected dry fruits before checkout.
+        </p>
+
+    </div>
+
+
+    {% if cart %}
+
+    <div class="cart-layout">
+
+
+        <!-- =========================================
+             CART ITEMS
+             ========================================= -->
+
+        <div class="cart-items">
+
+            {% for item in cart %}
+
+            <article class="cart-item">
+
+
+                <!-- Product Image -->
+
+                <div class="cart-item-image">
+
+                    <img src="{{ url_for(
+                            'static',
+                            filename='images/' + item.image
+                        ) }}" alt="{{ item.name }}">
+
+                </div>
+
+
+                <!-- Product Information -->
+
+                <div class="cart-item-details">
+
+                    <span class="cart-item-weight">
+                        {{ item.weight }}
+                    </span>
+
+                    <h3>
+                        {{ item.name }}
+                    </h3>
+
+                    <p>
+                        PKR {{ "{:,.0f}".format(item.price) }}
+                        <small>/ selected weight</small>
+                    </p>
+
+                </div>
+
+
+                <!-- Quantity Controls -->
+
+                <div class="cart-item-quantity">
+
+                    <span class="quantity-label">
+                        Quantity
+                    </span>
+
+
+                    <div class="quantity-controls">
+
+
+                        <!-- Decrease -->
+
+                        <form action="/update-cart" method="POST">
+
+                            <input type="hidden" name="product_id" value="{{ item.product_id }}">
+
+                            <input type="hidden" name="weight" value="{{ item.weight }}">
+
+                            <input type="hidden" name="action" value="decrease">
+
+                            <button type="submit" class="quantity-btn" aria-label="Decrease quantity">
+                                −
+                            </button>
+
+                        </form>
+
+
+                        <!-- Quantity -->
+
+                        <strong class="quantity-number">
+                            {{ item.quantity }}
+                        </strong>
+
+
+                        <!-- Increase -->
+
+                        <form action="/update-cart" method="POST">
+
+                            <input type="hidden" name="product_id" value="{{ item.product_id }}">
+
+                            <input type="hidden" name="weight" value="{{ item.weight }}">
+
+                            <input type="hidden" name="action" value="increase">
+
+                            <button type="submit" class="quantity-btn" aria-label="Increase quantity">
+                                +
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Price + Remove -->
+
+                <div class="cart-item-total">
+
+                    <span>
+                        Item Total
+                    </span>
+
+                    <strong>
+                        PKR
+                        {{ "{:,.0f}".format(
+                        item.price * item.quantity
+                        ) }}
+                    </strong>
+
+
+                    <form action="/remove-from-cart" method="POST"
+                        onsubmit="return confirm('Remove this item from your cart?');">
+
+                        <input type="hidden" name="product_id" value="{{ item.product_id }}">
+
+                        <input type="hidden" name="weight" value="{{ item.weight }}">
+
+                        <button type="submit" class="remove-cart-btn">
+                            🗑 Remove
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =========================================
+             ORDER SUMMARY
+             ========================================= -->
+
+        <aside class="cart-summary">
+
+            <div class="summary-header">
+
+                <span class="section-label">
+                    YOUR ORDER
+                </span>
+
+                <h2>
+                    Order Summary
+                </h2>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong>
+                    PKR {{ "{:,.0f}".format(total) }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <span class="delivery-note">
+                    Calculated at checkout
+                </span>
+
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong>
+                    PKR {{ "{:,.0f}".format(total) }}
+                </strong>
+
+            </div>
+
+
+            <a href="/checkout" class="checkout-btn">
+                Proceed to Checkout →
+            </a>
+
+
+            <a href="/products" class="continue-shopping">
+                ← Continue Shopping
+            </a>
+
+
+            <div class="cart-trust">
+
+                <div>
+                    🌿
+                    <span>
+                        Fresh & Natural
+                    </span>
+                </div>
+
+                <div>
+                    📦
+                    <span>
+                        Carefully Packed
+                    </span>
+                </div>
+
+                <div>
+                    🚚
+                    <span>
+                        Delivery Across Pakistan
+                    </span>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =========================================
+         EMPTY CART
+         ========================================= -->
+
+    <div class="empty-cart">
+
+        <div class="empty-cart-icon">
+            🛒
+        </div>
+
+        <span class="section-label">
+            NOTHING HERE YET
+        </span>
+
+        <h2>
+            Your cart is empty
+        </h2>
+
+        <p>
+            Discover our premium dry fruits and
+            add something delicious to your cart.
+        </p>
+
+        <a href="/products" class="hero-primary">
+            Explore Products →
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
+```

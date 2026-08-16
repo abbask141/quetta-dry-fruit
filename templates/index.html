@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            FROM THE HEART OF BALOCHISTAN
+        </span>
+
+        <h1>
+            Nature's Finest,
+            <span>Delivered Fresh.</span>
+        </h1>
+
+        <p>
+            Discover premium almonds, Chilgoza, pistachios,
+            Anjeer and more — carefully selected from Quetta
+            and the finest dry-fruit regions.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/products" class="hero-primary">
+                Explore Collection →
+            </a>
+
+            <a href="#featured" class="hero-secondary">
+                Discover More
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="hero-circle"></div>
+
+        <div class="hero-badge">
+
+            <strong>
+                100%
+            </strong>
+
+            <span>
+                Natural
+            </span>
+
+        </div>
+
+        <div class="hero-nut nut-one">
+            🌰
+        </div>
+
+        <div class="hero-nut nut-two">
+            🥜
+        </div>
+
+        <div class="hero-nut nut-three">
+            🫘
+        </div>
+
+        <div class="hero-nut nut-four">
+            🌰
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="trust-section">
+
+    <div class="trust-item">
+
+        <span>🌿</span>
+
+        <div>
+            <strong>100% Natural</strong>
+            <small>No unnecessary additives</small>
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <span>🏔️</span>
+
+        <div>
+            <strong>Premium Origins</strong>
+            <small>Quetta & selected regions</small>
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <span>📦</span>
+
+        <div>
+            <strong>Freshly Packed</strong>
+            <small>Sealed for freshness</small>
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <span>🚚</span>
+
+        <div>
+            <strong>Fast Delivery</strong>
+            <small>Across Pakistan</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="featured-section" id="featured">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                CUSTOMER FAVORITES
+            </span>
+
+            <h2>
+                Most Loved Dry Fruits
+            </h2>
+
+        </div>
+
+        <a href="/products">
+            View All →
+        </a>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+               <img
+                  src="{{ url_for('static', filename='images/' + product.image_url) }}"
+                  alt="{{ product.name }}"
+>
+
+                <span class="product-badge">
+                    Popular
+                </span>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+                <p>
+                    {{ product.origin }}
+                </p>
+
+                <div class="product-bottom">
+
+                    <div>
+
+                        <small>
+                            Starting from
+                        </small>
+
+                        <strong>
+                            PKR {{ "%.0f"|format(product.price_per_kg) }}/kg
+                        </strong>
+
+                    </div>
+
+                    <a
+                        href="/products/{{ product.id }}"
+                        class="product-arrow"
+                    >
+                        →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

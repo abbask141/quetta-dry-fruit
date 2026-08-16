@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+
+{% block title %}
+Order #{{ order.id }} | Admin | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-order-details">
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="admin-order-header">
+
+        <div>
+
+            <span class="section-label">
+                ORDER MANAGEMENT
+            </span>
+
+            <h1>
+                Order #{{ order.id }}
+            </h1>
+
+            <p>
+                Review customer information and ordered products.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/admin/dashboard"
+            class="admin-back-btn"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         ORDER STATUS
+         ========================================= -->
+
+    <div class="admin-order-status-card">
+
+        <div>
+
+            <span>
+                Current Status
+            </span>
+
+
+            {% if order.status == "Completed" %}
+
+            <strong class="order-status completed">
+                Completed
+            </strong>
+
+
+            {% elif order.status == "Cancelled" %}
+
+            <strong class="order-status cancelled">
+                Cancelled
+            </strong>
+
+
+            {% else %}
+
+            <strong class="order-status pending">
+                Pending
+            </strong>
+
+            {% endif %}
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Order Date
+            </span>
+
+            <strong>
+
+                {% if order.created_at %}
+
+                    {{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}
+
+                {% else %}
+
+                    —
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         CUSTOMER + ORDER SUMMARY
+         ========================================= -->
+
+    <div class="admin-order-grid">
+
+        <!-- Customer Information -->
+
+        <div class="admin-order-card">
+
+            <div class="admin-order-card-header">
+
+                <span class="section-label">
+                    CUSTOMER
+                </span>
+
+                <h2>
+                    Customer Information
+                </h2>
+
+            </div>
+
+
+            <div class="customer-details">
+
+                <div class="customer-detail-row">
+
+                    <span>
+                        Name
+                    </span>
+
+                    <strong>
+                        {{ order.customer_name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="customer-detail-row">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        {{ order.customer_email }}
+                    </strong>
+
+                </div>
+
+
+                <div class="customer-detail-row">
+
+                    <span>
+                        Phone
+                    </span>
+
+                    <strong>
+                        {{ order.customer_phone }}
+                    </strong>
+
+                </div>
+
+
+                <div class="customer-detail-row address">
+
+                    <span>
+                        Delivery Address
+                    </span>
+
+                    <strong>
+                        {{ order.customer_address }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order Summary -->
+
+        <div class="admin-order-card">
+
+            <div class="admin-order-card-header">
+
+                <span class="section-label">
+                    PAYMENT
+                </span>
+
+                <h2>
+                    Order Summary
+                </h2>
+
+            </div>
+
+
+            <div class="order-summary-details">
+
+                <div class="summary-detail-row">
+
+                    <span>
+                        Products
+                    </span>
+
+                    <strong>
+                        {{ items|length }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-detail-row">
+
+                    <span>
+                        Order Total
+                    </span>
+
+                    <strong class="admin-order-total">
+                        PKR
+                        {{ "{:,.0f}".format(order.total_amount) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         ORDER ITEMS
+         ========================================= -->
+
+    <div class="admin-order-card admin-order-items-card">
+
+        <div class="admin-order-card-header">
+
+            <span class="section-label">
+                ORDER ITEMS
+            </span>
+
+            <h2>
+                Products Ordered
+            </h2>
+
+        </div>
+
+
+        <div class="admin-order-items">
+
+            {% for item in items %}
+
+            <div class="admin-order-item">
+
+                <!-- Image -->
+
+                <div class="admin-order-item-image">
+
+                    {% if item.image_url %}
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/' + item.image_url
+                        ) }}"
+                        alt="{{ item.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="admin-no-image">
+                        🌰
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Product -->
+
+                <div class="admin-order-item-product">
+
+                    <strong>
+                        {{ item.name }}
+                    </strong>
+
+                    <span>
+                        {{ item.weight_grams }}g
+                    </span>
+
+                </div>
+
+
+                <!-- Quantity -->
+
+                <div class="admin-order-item-quantity">
+
+                    <span>
+                        Quantity
+                    </span>
+
+                    <strong>
+                        {{ item.quantity }}
+                    </strong>
+
+                </div>
+
+
+                <!-- Price -->
+
+                <div class="admin-order-item-price">
+
+                    <span>
+                        Price
+                    </span>
+
+                    <strong>
+                        PKR
+                        {{ "{:,.0f}".format(item.price) }}
+                    </strong>
+
+                </div>
+
+
+                <!-- Item Total -->
+
+                <div class="admin-order-item-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        PKR
+                        {{ "{:,.0f}".format(
+                            item.price * item.quantity
+                        ) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-table">
+                No products found for this order.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Grand Total -->
+
+        <div class="admin-order-grand-total">
+
+            <span>
+                Order Total
+            </span>
+
+            <strong>
+                PKR
+                {{ "{:,.0f}".format(order.total_amount) }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         CHANGE ORDER STATUS
+         ========================================= -->
+
+    <div class="admin-order-card">
+
+        <div class="admin-order-card-header">
+
+            <span class="section-label">
+                ORDER CONTROL
+            </span>
+
+            <h2>
+                Update Order Status
+            </h2>
+
+        </div>
+
+
+        <form
+            action="/admin/orders/{{ order.id }}/status"
+            method="POST"
+            class="admin-status-form"
+        >
+
+            <div class="admin-status-options">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Pending"
+                        {% if order.status == "Pending" %}
+                        checked
+                        {% endif %}
+                    >
+
+                    <span>
+                        Pending
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Completed"
+                        {% if order.status == "Completed" %}
+                        checked
+                        {% endif %}
+                    >
+
+                    <span>
+                        Completed
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Cancelled"
+                        {% if order.status == "Cancelled" %}
+                        checked
+                        {% endif %}
+                    >
+
+                    <span>
+                        Cancelled
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="admin-save-btn"
+            >
+                Update Status →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

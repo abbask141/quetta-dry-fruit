@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ product.name }} | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="product-details-section">
+
+    <div class="product-details-container">
+
+        <!-- Product Image -->
+
+        <div class="product-details-image">
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/' + product.image_url
+                ) }}"
+                alt="{{ product.name }}"
+            >
+
+            {% if product.stock_quantity > 0 %}
+
+            <span class="details-stock available">
+                ✓ In Stock
+            </span>
+
+            {% else %}
+
+            <span class="details-stock unavailable">
+                Sold Out
+            </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Product Information -->
+
+        <div class="product-details-info">
+
+            <span class="product-details-category">
+                {{ product.category }}
+            </span>
+
+
+            <h1>
+                {{ product.name }}
+            </h1>
+
+
+            <p class="product-details-origin">
+                📍 {{ product.origin }}
+            </p>
+
+
+            <div class="details-divider"></div>
+
+
+            <p class="product-details-description">
+                {{ product.description }}
+            </p>
+
+
+            <!-- Price -->
+
+            <div class="details-price-box">
+
+                <span>
+                    Price
+                </span>
+
+                <strong id="productPrice">
+                    PKR {{ "{:,.0f}".format(prices["500g"]) }}
+                </strong>
+
+                <small>
+                    per selected weight
+                </small>
+
+            </div>
+
+
+            <!-- Weight -->
+
+            <div class="details-option">
+
+                <span class="option-title">
+                    Select Weight
+                </span>
+
+                <div class="details-weight-buttons">
+
+                    <button
+                        type="button"
+                        class="details-weight-btn"
+                        data-weight="250g"
+                        data-price="{{ prices['250g'] }}"
+                    >
+                        250g
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="details-weight-btn selected"
+                        data-weight="500g"
+                        data-price="{{ prices['500g'] }}"
+                    >
+                        500g
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="details-weight-btn"
+                        data-weight="1kg"
+                        data-price="{{ prices['1kg'] }}"
+                    >
+                        1kg
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quantity -->
+
+            <div class="details-option">
+
+                <span class="option-title">
+                    Quantity
+                </span>
+
+                <div class="quantity-selector">
+
+                    <button
+                        type="button"
+                        id="decreaseQuantity"
+                    >
+                        −
+                    </button>
+
+                    <span id="quantity">
+                        1
+                    </span>
+
+                    <button
+                        type="button"
+                        id="increaseQuantity"
+                    >
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Add To Cart -->
+
+            <form
+                action="/add-to-cart"
+                method="POST"
+                id="addToCartForm"
+            >
+
+                <input
+                    type="hidden"
+                    name="product_id"
+                    value="{{ product.id }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="name"
+                    value="{{ product.name }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="weight"
+                    id="selectedWeight"
+                    value="500g"
+                >
+
+                <input
+                    type="hidden"
+                    name="price"
+                    id="selectedPrice"
+                    value="{{ prices['500g'] }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="image"
+                    value="{{ product.image_url }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="quantity"
+                    id="cartQuantity"
+                    value="1"
+                >
+
+
+                <button
+                    type="submit"
+                    class="details-add-cart"
+                    {% if product.stock_quantity <= 0 %}
+                    disabled
+                    {% endif %}
+                >
+                    🛒 Add to Cart
+                </button>
+
+            </form>
+
+
+            <a
+                href="/products"
+                class="back-to-shop"
+            >
+                ← Back to Collection
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Product Information -->
+
+    <div class="product-extra-info">
+
+        <div class="extra-info-card">
+
+            <span>🌿</span>
+
+            <div>
+
+                <h3>
+                    Premium Quality
+                </h3>
+
+                <p>
+                    Carefully selected dry fruits
+                    from trusted regions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="extra-info-card">
+
+            <span>📦</span>
+
+            <div>
+
+                <h3>
+                    Freshly Packed
+                </h3>
+
+                <p>
+                    Packed carefully to preserve
+                    freshness and natural flavor.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="extra-info-card">
+
+            <span>🏔️</span>
+
+            <div>
+
+                <h3>
+                    Authentic Origin
+                </h3>
+
+                <p>
+                    Sourced from {{ product.origin }}
+                    and selected for quality.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="extra-info-card">
+
+            <span>🚚</span>
+
+            <div>
+
+                <h3>
+                    Nationwide Delivery
+                </h3>
+
+                <p>
+                    We deliver premium dry fruits
+                    across Pakistan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    /* ================================
+       WEIGHT SELECTION
+       ================================ */
+
+    const weightButtons =
+        document.querySelectorAll(".details-weight-btn");
+
+    const productPrice =
+        document.getElementById("productPrice");
+
+    const selectedWeight =
+        document.getElementById("selectedWeight");
+
+    const selectedPrice =
+        document.getElementById("selectedPrice");
+
+
+    weightButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            weightButtons.forEach(btn => {
+
+                btn.classList.remove("selected");
+
+            });
+
+
+            this.classList.add("selected");
+
+
+            const weight =
+                this.dataset.weight;
+
+            const price =
+                parseFloat(this.dataset.price);
+
+
+            productPrice.textContent =
+                "PKR " +
+                Math.round(price).toLocaleString();
+
+
+            selectedWeight.value =
+                weight;
+
+            selectedPrice.value =
+                price;
+
+        });
+
+    });
+
+
+    /* ================================
+       QUANTITY
+       ================================ */
+
+    const decreaseButton =
+        document.getElementById("decreaseQuantity");
+
+    const increaseButton =
+        document.getElementById("increaseQuantity");
+
+    const quantityDisplay =
+        document.getElementById("quantity");
+
+    const cartQuantity =
+        document.getElementById("cartQuantity");
+
+
+    let quantity = 1;
+
+
+    decreaseButton.addEventListener("click", function () {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            quantityDisplay.textContent =
+                quantity;
+
+            cartQuantity.value =
+                quantity;
+
+        }
+
+    });
+
+
+    increaseButton.addEventListener("click", function () {
+
+        if (quantity < {{ product.stock_quantity }}) {
+
+            quantity++;
+
+            quantityDisplay.textContent =
+                quantity;
+
+            cartQuantity.value =
+                quantity;
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

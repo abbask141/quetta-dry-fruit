@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Product | Quetta Dry Fruit
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-product-form-section">
+
+    <div class="admin-product-form-header">
+
+        <div>
+
+            <span class="section-label">
+                INVENTORY MANAGEMENT
+            </span>
+
+            <h1>
+                Add New Product
+            </h1>
+
+            <p>
+                Add a new dry fruit to your Quetta Dry Fruit collection.
+            </p>
+
+        </div>
+
+        <a href="/admin/dashboard" class="admin-back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <form
+        method="POST"
+        class="admin-product-form"
+    >
+
+        <!-- Basic Information -->
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-card-header">
+
+                <span>
+                    01
+                </span>
+
+                <div>
+
+                    <h2>
+                        Basic Information
+                    </h2>
+
+                    <p>
+                        Enter the main product details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-group full">
+
+                    <label for="name">
+                        Product Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="e.g. Quetta Kaghzi Almonds"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="category_id">
+                        Category *
+                    </label>
+
+                    <select
+                        id="category_id"
+                        name="category_id"
+                        required
+                    >
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        {% for category in categories %}
+
+                        <option value="{{ category.id }}">
+                            {{ category.name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="origin">
+                        Origin
+                    </label>
+
+                    <input
+                        type="text"
+                        id="origin"
+                        name="origin"
+                        placeholder="e.g. Quetta, Balochistan"
+                    >
+
+                </div>
+
+
+                <div class="admin-form-group full">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Describe this product..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pricing & Stock -->
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-card-header">
+
+                <span>
+                    02
+                </span>
+
+                <div>
+
+                    <h2>
+                        Pricing & Stock
+                    </h2>
+
+                    <p>
+                        Set the product price and available stock.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-group">
+
+                    <label for="price_per_kg">
+                        Price per KG (PKR) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="price_per_kg"
+                        name="price_per_kg"
+                        min="0"
+                        step="0.01"
+                        placeholder="3300"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="stock_quantity">
+                        Stock Quantity (KG) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="stock_quantity"
+                        name="stock_quantity"
+                        min="0"
+                        step="0.01"
+                        placeholder="25"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Image -->
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-card-header">
+
+                <span>
+                    03
+                </span>
+
+                <div>
+
+                    <h2>
+                        Product Image
+                    </h2>
+
+                    <p>
+                        Use the filename of an image inside static/images.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-group full">
+
+                    <label for="image_url">
+                        Image Filename
+                    </label>
+
+                    <input
+                        type="text"
+                        id="image_url"
+                        name="image_url"
+                        placeholder="almonds.jpg"
+                    >
+
+                    <small class="admin-input-help">
+                        Example: almonds.jpg
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product Information -->
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-card-header">
+
+                <span>
+                    04
+                </span>
+
+                <div>
+
+                    <h2>
+                        Product Information
+                    </h2>
+
+                    <p>
+                        Add nutritional and storage information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-group full">
+
+                    <label for="nutritional_info">
+                        Nutritional Information
+                    </label>
+
+                    <textarea
+                        id="nutritional_info"
+                        name="nutritional_info"
+                        rows="4"
+                        placeholder="Rich in protein, healthy fats, fiber..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="storage_info">
+                        Storage Information
+                    </label>
+
+                    <textarea
+                        id="storage_info"
+                        name="storage_info"
+                        rows="3"
+                        placeholder="Store in a cool, dry place..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="shelf_life">
+                        Shelf Life
+                    </label>
+
+                    <input
+                        type="text"
+                        id="shelf_life"
+                        name="shelf_life"
+                        placeholder="6 months"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="admin-form-actions">
+
+            <a
+                href="/admin/dashboard"
+                class="admin-cancel-btn"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="admin-save-btn"
+            >
+                Save Product →
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
