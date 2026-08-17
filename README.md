@@ -5,7 +5,7 @@
 ---
 🌐 Live Demo
 
-Visit Quetta Dry Fruit →
+[Visit Quetta Dry Fruit](https://quetta-dry-fruit-production.up.railway.app/)
 
 The project is deployed and running on Railway.
 
