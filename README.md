@@ -3,6 +3,11 @@
 > A full-stack e-commerce web application built with **Flask, MySQL, HTML, CSS, and Jinja2**, designed to provide an online shopping experience for premium dry fruits from Quetta, Pakistan.
 
 ---
+🌐 Live Demo
+
+Visit Quetta Dry Fruit →
+
+The project is deployed and running on Railway.
 
 ## 📸 Preview
 
