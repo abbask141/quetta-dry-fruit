@@ -1,43 +1,28 @@
+
 import mysql.connector
 import os
 from dotenv import load_dotenv
+from urllib.parse import urlparse
 
 load_dotenv()
 
 
 def get_db_connection():
 
-    host = os.getenv("MYSQLHOST")
-    port = os.getenv("MYSQLPORT")
-    user = os.getenv("MYSQLUSER")
-    password = os.getenv("MYSQLPASSWORD")
-    database = os.getenv("MYSQLDATABASE")
+    mysql_url = os.getenv("MYSQL_URL")
 
-    print("===== MYSQL CONNECTION DEBUG =====")
-    print("MYSQLHOST:", repr(host))
-    print("MYSQLPORT:", repr(port))
-    print("MYSQLUSER:", repr(user))
-    print("MYSQLDATABASE:", repr(database))
-    print("=================================")
+    if not mysql_url:
+        raise RuntimeError("MYSQL_URL is missing from Railway environment variables.")
 
-    if not host:
-        raise RuntimeError("MYSQLHOST is missing from Railway environment variables.")
-
-    if not user:
-        raise RuntimeError("MYSQLUSER is missing from Railway environment variables.")
-
-    if not password:
-        raise RuntimeError("MYSQLPASSWORD is missing from Railway environment variables.")
-
-    if not database:
-        raise RuntimeError("MYSQLDATABASE is missing from Railway environment variables.")
+    url = urlparse(mysql_url)
 
     connection = mysql.connector.connect(
-        host=host,
-        port=int(port or 3306),
-        user=user,
-        password=password,
-        database=database
+        host=url.hostname,
+        port=url.port or 3306,
+        user=url.username,
+        password=url.password,
+        database=url.path.lstrip("/")
     )
 
     return connection
+
